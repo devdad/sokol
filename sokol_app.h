@@ -4730,6 +4730,7 @@ _SOKOL_PRIVATE void _sapp_vk_create_device(void) {
     required.pNext = &vk13_features;
     required.features.samplerAnisotropy = VK_TRUE;
     required.features.dualSrcBlend = VK_TRUE;
+    required.features.independentBlend = VK_TRUE; // GX: sokol_gfx relies on it (mrt_independent_blend_state)
     required.features.fragmentStoresAndAtomics = VK_TRUE;
     if (supports.features.textureCompressionBC) {
         required.features.textureCompressionBC = VK_TRUE;
