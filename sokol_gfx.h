@@ -24533,7 +24533,9 @@ _SOKOL_PRIVATE sg_resource_state _sg_vk_create_pipeline(_sg_pipeline_t* pip, con
 
         _SG_STRUCT(VkPipelineDepthStencilStateCreateInfo, ds_state);
         ds_state.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
-        ds_state.depthTestEnable = desc->depth.compare != SG_COMPAREFUNC_ALWAYS;
+        // GX: with the test off Vulkan writes no depth either (GL and D3D11 keep the
+        // test on for ALWAYS), so it stays on while depth is written
+        ds_state.depthTestEnable = (desc->depth.compare != SG_COMPAREFUNC_ALWAYS) || desc->depth.write_enabled;
         ds_state.depthWriteEnable = desc->depth.write_enabled;
         ds_state.depthCompareOp = _sg_vk_compare_op(desc->depth.compare);
         ds_state.depthBoundsTestEnable = false;
