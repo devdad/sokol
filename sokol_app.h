@@ -5133,6 +5133,9 @@ _SOKOL_PRIVATE void _sapp_vk_create_swapchain(void) {
     create_info.imageExtent.height = fb_height;
     create_info.imageArrayLayers = 1;
     create_info.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    if (surf_caps.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_SRC_BIT) {
+        create_info.imageUsage |= VK_IMAGE_USAGE_TRANSFER_SRC_BIT; // GX: gx_sokol_vk_read_window copies from it
+    }
     create_info.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
     create_info.preTransform = surf_caps.currentTransform;
     // FIXME: composite mode
