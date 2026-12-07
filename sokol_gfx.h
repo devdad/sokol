@@ -21746,7 +21746,7 @@ _SOKOL_PRIVATE _sg_vk_access_t _sg_vk_default_image_access_mask(const _sg_image_
 }
 
 _SOKOL_PRIVATE void _sg_vk_set_object_label(VkObjectType obj_type, uint64_t obj_handle, const char* label) {
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         SOKOL_ASSERT(_sg.vk.dev);
         SOKOL_ASSERT(_sg.vk.ext.set_debug_utils_object_name_ext);
         SOKOL_ASSERT(obj_handle != 0);
@@ -23661,7 +23661,7 @@ _SOKOL_PRIVATE VkBorderColor _sg_vk_sampler_border_color(sg_border_color c) {
 
 _SOKOL_PRIVATE void _sg_vk_load_ext_funcs(void) {
     SOKOL_ASSERT(_sg.vk.dev);
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         _sg.vk.ext.set_debug_utils_object_name_ext = (PFN_vkSetDebugUtilsObjectNameEXT)vkGetInstanceProcAddr(_sg.vk.instance, "vkSetDebugUtilsObjectNameEXT");
         if (0 == _sg.vk.ext.set_debug_utils_object_name_ext) {
             _SG_PANIC(VULKAN_REQUIRED_EXTENSION_FUNCTION_MISSING);

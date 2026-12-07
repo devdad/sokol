@@ -2803,7 +2803,7 @@ typedef struct {
 
 typedef struct {
     VkInstance instance;
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         VkDebugUtilsMessengerEXT debug_utils_messenger;
     #endif
     VkSurfaceKHR surface;
@@ -4419,7 +4419,7 @@ _SOKOL_PRIVATE void _sapp_wgpu_frame(void) {
 
 _SOKOL_PRIVATE void _sapp_vk_load_instance_ext_funcs(void) {
     SOKOL_ASSERT(_sapp.vk.instance);
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         _sapp.vk.ext.set_debug_utils_object_name_ext = (PFN_vkSetDebugUtilsObjectNameEXT)vkGetInstanceProcAddr(_sapp.vk.instance, "vkSetDebugUtilsObjectNameEXT");
         if (0 == _sapp.vk.ext.set_debug_utils_object_name_ext) {
             _SAPP_PANIC(VULKAN_REQUIRED_INSTANCE_EXTENSION_FUNCTION_MISSING);
@@ -4436,7 +4436,7 @@ _SOKOL_PRIVATE void _sapp_vk_load_instance_ext_funcs(void) {
 }
 
 _SOKOL_PRIVATE void _sapp_vk_set_object_label(VkObjectType obj_type, uint64_t obj_handle, const char* label) {
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         SOKOL_ASSERT(_sapp.vk.device);
         SOKOL_ASSERT(_sapp.vk.ext.set_debug_utils_object_name_ext);
         SOKOL_ASSERT(obj_handle);
@@ -4480,14 +4480,14 @@ _SOKOL_PRIVATE void _sapp_vk_create_instance(void) {
     app_info.apiVersion = VK_API_VERSION_1_3;
 
     _SAPP_VK_ZERO_COUNT_AND_ARRAY(32, const char*, layer_count, layer_names);
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         layer_names[layer_count++] = "VK_LAYER_KHRONOS_validation";
         SOKOL_ASSERT(layer_count <= 32);
     #endif
 
     _SAPP_VK_ZERO_COUNT_AND_ARRAY(32, const char*, ext_count, ext_names);
     ext_names[ext_count++] = VK_KHR_SURFACE_EXTENSION_NAME;
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
         ext_names[ext_count++] = VK_EXT_DEBUG_UTILS_EXTENSION_NAME;
     #endif
     #if defined(VK_USE_PLATFORM_XLIB_KHR)
@@ -4518,7 +4518,7 @@ _SOKOL_PRIVATE void _sapp_vk_destroy_instance(void) {
     _sapp.vk.instance = 0;
 }
 
-#if defined(SOKOL_DEBUG)
+#if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
 _SOKOL_PRIVATE VkBool32 _sapp_vk_debug_utils_messenger_cb(
     VkDebugUtilsMessageSeverityFlagBitsEXT message_severity,
     VkDebugUtilsMessageTypeFlagsEXT message_types,
@@ -5230,7 +5230,7 @@ _SOKOL_PRIVATE void _sapp_vk_recreate_swapchain(void) {
 _SOKOL_PRIVATE void _sapp_vk_init(void) {
     _sapp_vk_create_instance();
     _sapp_vk_load_instance_ext_funcs();
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
     _sapp_vk_create_debug_utils_messenger();
     #endif
     _sapp_vk_create_surface();
@@ -5245,7 +5245,7 @@ _SOKOL_PRIVATE void _sapp_vk_discard(void) {
     _sapp_vk_destroy_swapchain();
     _sapp_vk_destroy_device();
     _sapp_vk_destroy_surface();
-    #if defined(SOKOL_DEBUG)
+    #if defined(GX_SOKOL_VK_VALIDATION) // GX: was SOKOL_DEBUG
     _sapp_vk_destroy_debug_utils_messenger();
     #endif
     _sapp_vk_destroy_instance();
